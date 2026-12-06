@@ -1,0 +1,812 @@
+Mina Zakaria 
+
+
+1: B
+
+2: 3:2
+هتكلم مكس بين عربي وانجلش عشان لو اتكلمت انجلش بس الدبلومة هتخلص وانا مش هخلص
+احلى مسا عليك 
+
+Explanation
+
+هنا عندنا Integer Division يعني قسمة اعداد حيحة
+
+17 / 5 الناتج بتاعها 3 لان Java بتشيل الجز العشري
+
+اما الـ Remainder او باقي القسمة فبيكون 2
+
+3: C
+
+4: 6 10
+
+Explanation
+
+الفرق بين Postfix و Prefix ان الـ Postfix بيستخدم القيمة القديمة الاول وبعدها يزودها
+
+اما الـ Prefix بيزود القيمة الاول وبعد كده يستخدمها
+
+في البداية x = 4
+
+اول عملية x++ بترجع 4 وبعدها x تبقى 5
+
+تاني عملية ++x بتزود x وتبقى 6 وبترجع 6
+
+يبقى y = 4 + 6 = 10
+
+والقيمة النهايية لـ x هي 6
+
+5:
+
+المشكلة ان nextInt بتقرا الرقم بس وبتسيب الـ Newline Character في الـ Input Buffer
+
+عشان نحل المشكلة بنستخدم nextLine مرة اضافية عشان نستهلك الـ Newline وبعدها نقرا الاسم بالكامل
+int age = scanner.nextInt();
+scanner.nextLine();
+String name = scanner.nextLine();
+
+
+6: B
+
+7: true false true
+
+Explanation
+
+الـ String Pool عبارة عن مكان في الذاكرة Java بتخزن فيه String Literals عشان توفر مساحة
+
+s1 و s2 بيشاوروا على نفس الـ Object عشان كده اول مقارنة نتيجتها true
+
+لكن s3 استخدما معاه new String وده بيعمل Object جديد في الذاكرة عشان كده المقارنة التانية false
+
+اما equals فهي بتقارن الـ Content نفسه مش الـ Reference عشان كده النتيجة الاخيرة true
+
+8: C
+
+9:
+
+المطلوب نعمل Method تستقبل String وترجع true لو الكلمة Palindrome يعني بتتقري من اليمين والشمال بنفس الشكل
+
+هنستخدم trim عشان نشيل المسافات من البداية والنهاية و equalsIgnoreCase عشان نتجاهل الـ Uppercase والـ Lowercase
+public static boolean isPalindrome(String str) {
+    if (str == null) return false;
+
+    String text = str.trim();
+
+    return text.equalsIgnoreCase(
+        new StringBuilder(text).reverse().toString()
+    );
+}
+
+
+10: C
+
+11: 0,7,3
+
+Explanation
+
+لما بنعمل Array من نوع int من غير ما نيها قيم Java بتدي كل العناصر Default Value وهي 0
+
+احنا غيرنا قيمة العنصر اللي Index بتاعه 1 وخليّناه 7
+
+اما العنصر الاول ففضل 0
+
+وعدد عناصر الـ Array هو 3 وده معنى values.length
+
+12:
+
+Java always uses Pass by Value يعني لما بنبعت متغير لـ Method بيتم ارسال نسخة من قيمته
+
+بالنسبة للـ Primitive Data Types زي int و double بيتم ارسال نسخة من القيمة نفسها
+
+اما Objects و Arrays فبيتم ارسال نسخة من الـ Reference
+
+النسختين بيقدروا يوصلوا لنفس الـ Object في الذاكرة وبالتالي اي تعديل على محتويات الـ Object هيظهر للـ Caller
+
+لكن لو غيرنا الـ Reference نفسه جوه الـ Method ده مش هيغير الـ Reference الاصلي
+
+مثال على تعديل Array بيظهر للـ Caller
+static void update(int[] arr) {
+    arr[0] = 100;
+}
+
+
+لما ننادي الـ Method ونبعتلها Array هتتغير قيمة اول عنصر في الـ Original Array لان الاتنين بيشاوروا على نفس الـ Array في الذاكرة
+
+13: C
+
+14:
+
+في Java لو عملنا Constructor فيه Parameters فالـ Compiler مش هيعمل Default No Argument Constructor تلقايي
+
+الـ Default Constructor بيتعمل تلقاييا بس لما ميبقاش عندنا اي Constructor مكتوب في الكلاس
+
+عشان كده لو محتاجين Constructor من غير Parameters لازم نكتبه بنفسنا
+class Student {
+    String name;
+
+    public Student(String name) {
+        this.name = name;
+    }
+
+    public Student() {
+    }
+}
+
+
+15: B
+
+16:
+
+Overloading معناها ان عندنا Methods بنفس الاسم لكن مختلفة في الـ Parameters
+
+والـ Compiler بيحدد انهي Method تتنفذ وقت الـ Compile Time وده اسمه Compile Time Polymorphism
+
+اما Overriding فمعناها ان الـ Child Class بتعمل Implementation جديدة لـ Method موجودة في الـ Parent Class
+
+والـ Method اللي هتتنفذ بتتحدد وقت الـ Runtime وده اسمه Runtime Polymorphism
+
+17: Cat
+
+Explanation
+
+الـ Reference نوعه Animal لكن الـ Actual Object اللي اتعمل منه هو Cat
+
+Java بتعتمد على نوع الـ Object الحقيقي عشان تحدد انهي Overridden Method تتنفذ
+
+عشان كده الـ sound method الموجودة في Cat هي اللي هتتنفذ
+
+18: C
+
+19:
+
+Composition بنستخدمها لما Class يحتاج يستخدم Class تاني من غير ما يعمل Inheritance منه
+
+مثلا Car has an Engine يعني العربية عندها موتور
+
+وده بيدينا Flexibility وبيقلل الـ Tight Coupling بين الكلاسات
+
+اما Deep Inheritance Hierarchy فممكن تخلي الكود صعب في التعديل والصيانة
+
+20: B
+
+21:
+
+الكود هيعمل Remove للعنصر Ali من الـ ArrayList وهيتبقى Mona بس
+
+مش هيظهر اي Output لان مفيش Print Statement في الكود
+
+وفي الحالة المحددة دي مش هيحصل ConcurrentModificationException لان الـ Iterator مش هيحاول يقرا عنصر تاني بعد الحذف
+
+لكن بشكل عام تعديل الـ Collection مباشرة اثنا استخدام Enhanced For Loop يعتبر طريقة غير امنة
+
+22:
+
+ArrayList بتوفر Fast Indexed Access يعني نقدر نوصل لاي عنصر بسرعة باستخدام الـ Index بتاعه
+
+لكن لما نعمل Insertion او Removal في النص ممكن نحتاج نحرك باقي العناصر
+
+اما LinkedList فالـ Indexed Access فيها ابطا لانها بتحتاج تتحرك بين الـ Nodes
+
+لكن ممكن تعمل Insertion و Removal بكفاة لما نوصل للمكان المطلوب
+
+ArrayList مناسبة اكتر للقراة المتكررة اما LinkedList ممكن تكون مناسبة لبعض حالات الاضافة والحذف المتكرر
+
+23: B
+
+24:
+
+المشكلة ان TreeSet محتاجة طريقة تعرف بيها تقارن بين الـ Objects وتحدد ترتيبهم
+
+عندنا طريقتين عشان نوفر Ordering
+
+اول طريقة اننا نعمل Implement لـ Comparable ونكتب compareTo Method داخل Employee
+
+تاني طريقة اننا نستخدم Comparator ونبعته للـ TreeSet وقت الانشا
+
+25: A
+
+Explanation
+
+لو اتنين Objects متساويين باستخدام equals لازم يكون عندهم نفس قيمة hashCode
+
+لكن مش شرط ان كل Objects مختلفة يكون عندها Hash Code مختلف
+
+وده جز اساسي من الـ equals and hashCode Contract
+
+26:
+
+لما نكتب equals(Person other) احنا كده عملنا Overloading مش Overriding
+
+لان الـ Original equals الموجودة في Object بتستقبل Object مش Person
+
+وده ممكن يخلي Collections زي HashSet و HashMap تتعامل مع Objects عندها نفس البيانات على انها Objects مختلفة
+
+عشان نحل المشكلة لازم نعمل Override للـ equals باستخدام Object كـ Parameter
+
+وكمان لازم نعمل Override للـ hashCode عشان نحافظ على الـ Contract بين الاتنين
+
+27: C
+
+28:
+
+المشكلة ان Exception هو Parent Class بتاع IOException
+
+مينفعش نحط الـ Parent Exception قبل الـ Child Exception في ترتيب الـ Catch Blocks
+
+لازم نمسك الـ IOException الاول وبعد كده Exception
+try {
+    // code
+} catch (IOException e) {
+    e.printStackTrace();
+} catch (Exception e) {
+    e.printStackTrace();
+}
+
+
+29:
+
+throw بنستخدمها لما نكون عايزين نرمي Exception شكل مباشر من خلال الكود
+
+اما throws فبنكتبها في Method Declaration عشان نوضح ان الـ Method ممكن ترمي Exceptions معينة
+
+الـ Custom Checked Exception بنستخدمها لما يكون متوقع ان الـ Caller يتعامل مع المشكلة ويعمل Handle ليها
+
+اما Custom Unchecked Exception فبتكون مناسبة اكتر للاخطا البرمجية او الحالات  الغلط
+
+30: C
+
+Explanation
+
+الـ Stream Operations عندنا نوعين Intermediate Operations و Terminal Operations
+
+الـ Intermediate Operations زي filter و map مش بتتنفذ مباشرة ودي اسمها Lazy Operations
+
+التنفيذ الفعلي للـ Stream Pipeline بيبدا لما نستدعي Terminal Operation زي count او collect او forEach
+
+31: 2
+
+Explanation
+
+اول حاجة filter بتفلتر الارقام وبتسيب الارقام الزوجية بس
+
+الناتج هيكون 2 و 2 و 4
+
+بعد كده distinct بتشيل الارقام المكررة
+
+هيتبقى 2 و 4
+
+وفي الاخر count بتحسب عدد العناصر والناتج هيكون 2
+
+32:
+
+المطلوب نستخدم Stream API عشان نفلتر الموظفين اللي مرتباتهم اكبر من Threshold معين
+
+بعد كده نعمل Sorting تنازلي حسب Salary ونرجع اسما الموظفين باستخدام map
+List<String> names = employees.stream()
+    .filter(e -> e.getSalary() > threshold)
+    .sorted(Comparator.comparing(Employee::getSalary).reversed())
+    .map(Employee::getName)
+    .collect(Collectors.toList());
+
+
+33:
+
+Optional بنستخدمها عشان نتعامل مع القيم اللي ممكن تكون موجودة او مش موجودة ونتجنب مشاكل NullPointerException
+
+of بتعمل Optional لقيمة لازم تكون مش null
+
+ofNullable بتقبل null ولو القيمة null بترجع Empty Optional
+
+orElse بتدينا Default Value لو القيمة مش موجودة
+
+orElseThrow بترمي Exception لو القيمة مش موجودة
+
+ifPresent بتنفذ Action معين لو القيمة موجودة
+
+34:
+
+نقدر نستخدم Strategy Design Pattern عشان ننظم طرق الدفع المختلفة
+
+هنعمل Interface اسمه PaymentStrategy ويكون فيه Method مسوولة عن عملية الدفع
+
+بعد كده نعمل Classes زي CashPayment و CardPayment و WalletPayment وكل واحدة تعمل Implement للـ Interface
+
+الـ PaymentService هيكون هو الـ Context ومسوول عن استخدام الـ Strategy المناسبة حسب طريقة الدفع المختارة
+
+الميزة هنا اننا نقدر نضيف Payment Type جديدة من غير ما نحتاج نغير الكود القديم
+
+35:
+
+الكلاس ده بيخالف Single Responsibility Principle لان عنده اكتر من مسوولية في نفس الوقت
+
+الحل اننا نقسم المسووليات على Classes منفصلة
+
+FileReader يكون مسوول عن قراة الملفات
+
+DataValidator يكون مسوول عن التحقق من البيانات
+
+NotificationService يكون مسوول عن ارسال الاشعارات
+
+ممكن نستخدم Factory Method لانشا Objects مختلفة حسب النوع المطلوب
+
+وممكن نستخدم Singleton لما نحتاج Shared Instance واحدة زي Application Configuration
+
+SECTION II — ORACLE DATABASE
+36: B
+
+37:
+
+المشكلة ان AUTO_INCREMENT مش هي الـ Oracle Syntax المعتادة لتوليد ID تلقايي
+
+في Oracle بنستخدم Identity Column عشان الرقم يتولد تلقايي مع كل Record جديد
+CREATE TABLE students (
+    id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(50) NOT NULL
+);
+
+
+38:
+
+PRIMARY KEY بتحدد كل Row بشكل Unique ومبتسمحش بقيمة NULL
+
+الجدول ممكن يكون عنده Primary Key واحدة بس
+
+اما UNIQUE Constraint فبتمنع تكرار القيم وممكن يكون عندنا اكتر من UNIQUE Constraint في نفس الجدول
+
+في Oracle الـ UNIQUE بتسمح بوجود NULL Values
+
+39: C
+
+40:
+
+المطلوب نعمل Table اسمها STUDENTS ويكون فيها ID بيتولد تلقايي واسم اجاري و Email مينفعش يتكرر و Age اقل من 16 يكون مرفوض
+CREATE TABLE students (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(100) NOT NULL,
+    email VARCHAR2(255) UNIQUE,
+    age NUMBER CHECK (age >= 16)
+);
+
+
+41: B
+
+42: 4, 3, 4250
+
+Explanation
+
+COUNT(*) بتحسب عدد كل الـ Rows المجودة في الجدول والناتج 4
+
+COUNT DISTINCT salary بتحسب عدد المرتبات المختلفة وهي 3000 و 4000 و 6000 والناتج 3
+
+AVG(salary) بتحسب متوسط المرتبات عن طريق جمع كل المرتبات وقسمتها على عدد الموظفين
+
+المجموع 17000 مقسوم على 4 يساوي 4250
+
+43:
+
+المشكلة اننا بنستخدم GROUP BY على department_id لكن بنحاول نعرض employee_name من غير ما نضيفه في GROUP BY او نستخدم عليه Aggregate Function
+
+عشان كده لازم نشيل employee_name من SELECT طالما المطلوب هو متوسط المرتب لكل Department
+SELECT department_id, AVG(salary)
+FROM employees
+GROUP BY department_id;
+
+
+Explanation
+
+لما نستخدم GROUP BY اي Column موجود في SELECT لازم يكون موجود في GROUP BY نفسه او يكون جوه Aggregate Function زي AVG و COUNT و SUM
+
+44: B
+
+45:
+
+المطلوب نجيب عدد الموظفين في كل Department ونظهر الاقسام اللي فيها اكتر من 5 موظفين ونرتب النتيجة تنازليا حسب عدد الموظفين
+SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5
+ORDER BY employee_count DESC;
+
+
+46:
+
+INNER JOIN بترجع الـ Rows اللي ليها Matching Records في الجدولين بس
+
+LEFT OUTER JOIN بترجع كل الـ Rows الموجودة في الجدول الشمال حتى لو مفيش Matching Record في الجدول اليمين
+
+RIGHT OUTER JOIN بترجع كل الـ Rows الموجودة في الجدول اليمين حتى لو مفيش Matching Record في الجدول الشمال
+
+FULL OUTER JOIN بترجع كل الـ Rows من الجدولين سوا فيه Matching او لا
+
+47:
+
+المطلوب نعرض كل الاقسام حتى لو مفيش فيها موظفين عشان كده هنستخدم LEFT JOIN
+SELECT d.department_id,
+       d.department_name,
+       e.employee_name
+FROM departments d
+LEFT JOIN employees e
+ON d.department_id = e.department_id;
+
+
+48:
+
+لما نعمل LEFT JOIN ويكون فيه Row في الجدول الشمال من غير Matching Row في الجدول اليمين كل اعمدة الجدول اليمين هترجع NULL
+
+COUNT(*) بتحسب كل الـ Rows حتى لو مفيش Matching Record
+
+لكن COUNT(right_table.primary_key) مش بتحسب الـ NULL وده معناه انها بتحسب الـ Matching Records بس
+
+49: A
+
+50:
+
+هنستخدم CASE عشان نحدد Salary Level حسب قيمة المرتب
+
+لو المرتب اكبر من او يساوي 10000 هيرجع High
+
+لو المرتب اكبر من او يساوي 5000 هيرجع Medium
+
+وفي اي حالة تانية هيرجع Low
+SELECT employee_name,
+       salary,
+       CASE
+           WHEN salary >= 10000 THEN 'High'
+           WHEN salary >= 5000 THEN 'Medium'
+           ELSE 'Low'
+       END AS salary_level
+FROM employees;
+
+
+51:
+
+Single Row Subquery بترجع Row واحدة و Value واحدة
+
+اما Multiple Row Subquery فممكن ترجع اكتر من Row
+
+IN بنستخدمها عشان نشوف هل القيمة موجودة ضمن اي قيمة من القيم اللي رجعتها الـ Subquery
+
+ANY معناها ان الشرط لازم يتحقق مع قيمة واحدة على الاقل
+
+ALL معناها ان الشرط لازم يتحق مع كل القيم اللي رجعتها الـ Subquery
+
+مثلا salary اكبر من ANY معناها المرتب اكبر من قيمة واحدة على الاقل من القيم الناتجة
+
+اما salary اكبر من ALL معناها المرتب اكبر من كل القيم الناتجة
+
+52:
+
+المطلوب نجيب الموظفين اللي مرتباتهم اكبر من متوسط مرتبات كل الموظفين
+
+هنستخدم Subquery عشان نحسب الـ Average الاول وبعد كده نقارن بيه المرتبات
+SELECT *
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+);
+
+
+53:
+
+المشكلة اننا استخدمنا Equal Operator مع Subquery بترجع اكتر من Row
+
+الـ Equal Operator بتتوقع قيمة واحدة بس ولو الـ Subquery رجعت اكتر من قيمة Oracle هتعمل Error
+
+الحل اننا نستخدم IN عشان نقدر نقارن مع مجموعة من القيم
+SELECT *
+FROM employees
+WHERE department_id IN (
+    SELECT department_id
+    FROM departments
+);
+
+
+وممكن نستخدم ANY او ALL كمان حسب نوع المقارنة المطلوبة
+
+54: B
+
+55:
+
+DELETE بنستخدمها عشان نمسح Rows من الجدول
+
+اما UPDATE فبنستخدمها عشان نعدل بيانات موجودة بالفعل
+
+WHERE Clause بتحدد الـ Rows اللي عايزين نطبق عليها العملية
+
+لو نسينا WHERE في DELETE كل البيانات الموجودة في الجدول هتتمسح
+
+ولو نسينا WHERE في UPDATE كل الـ Rows هتتعدل
+
+56:
+
+ROLLBACK بترجع كل التغييرات اللي حصلت في الـ Transaction طالما لسه معملناش COMMIT
+
+يعني حتى لو اول UPDATE نجحت والتانية حصل فيها Error نقدر نرجع البيانات لحالتها الاصلية
+
+وده مهم عشان نحافظ على Data Consistency ونضمن ان العمليات المرتبطة ببعض تحصل مع بعض او تتلغي مع بعض
+
+57:
+
+هنعمل UPDATE للحساب الاول عشان نخصم منه المبلغ وبعد كده UPDATE للحساب التاني عشان نضيفله المبلغ
+
+لو العمليتين نجحوا هنعمل COMMIT ولو حصل اي Error هنعمل ROLLBACK عشان نرجع البيانات لحالتها الاصلية
+BEGIN
+    IF :amount <= 0 THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Amount must be positive');
+    END IF;
+
+    UPDATE accounts
+    SET balance = balance - :amount
+    WHERE account_id = :from_id
+      AND balance >= :amount;
+
+    IF SQL%ROWCOUNT <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Invalid source account');
+    END IF;
+
+    UPDATE accounts
+    SET balance = balance + :amount
+    WHERE account_id = :to_id;
+
+    IF SQL%ROWCOUNT <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Destination not found');
+    END IF;
+
+    COMMIT;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE;
+END;
+/
+
+
+الـ Bind Variables زي amount و from_id و to_id لازم التطبيق او بيية التشغيل توفر قيمها قبل تنفيذ العملية
+
+58:
+
+هنستخدم Correlated Subquery عشان نجيب الموظفين اللي مرتبهم اكبر من متوسط المرتبات في نفس الـ Department بتاعهم
+
+الـ Inner Query بتعتمد على قيمة department_id من الـ Outer Query
+
+يعني لكل Employee بنحسب متوسط المرتب الخاص بالقسم بتاعه
+
+وبعد كده بنقارن مرتب الموظف بالمتوسط ونرجع الموظفين اللي مرتبهم اكبر منه
+SELECT e.*
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.department_id = e.department_id
+);
+
+
+59:
+
+هنحتاج Tables مختلفة عشان ننظم بيانات المستشفى زي Departments و Doctors و Patients و Appointments و Medicines و Prescriptions
+
+كل Department ممكن يكون فيه اكتر من Doctor وده One to Many Relationship والـ Doctors Table هتحتوي على department_id كـ Foreign Key
+
+كل Doctor ممكن يكون عنده Appointments كتير وكل Patient ممكن يكون عنده Appointments كتير
+
+عشان كده Appointments Table هتحتوي على doctor_id و patient_id كـ Foreign Keys
+
+الـ Prescriptions Table هتحتوي على appointment_id عشان نربط الوصفة الطبية بالموعد
+
+اما العلاقة بين Prescriptions و Medicines فهي Many to Many عشان كده هنحتاج Junction Table اسمها Prescription_Items وتحتوي على prescription_id و medicine_id
+
+الـ Primary Key بتحدد كل Record بشكل Unique والـ Foreign Key بتربط الجداول ببعض وبتحافظ على Referential Integrity
+
+60: C
+
+SECTION III — SERVLET & JSP
+61: B
+
+62:
+
+العملية بتبدا لما الـ Browser يبعت HTTP Request للـ Web Server
+
+الـ Web Container بيستقبل الـ Request وبيحدد الـ Servlet المناسبة ليه
+
+بعد كده الـ Servlet بتعالج الطلب وبتنفذ العمليات المطلوبة وممكن تتعامل مع Database عن طريق طبقات التطبيق
+
+في النهاية بنجهز HTTP Response وبنبعته للـ Browser عشان يعرض النتيجة للمستخدم
+
+63: C
+
+64: False
+
+Explanation
+
+الـ Servlet Container عادة بيعمل Servlet Instance واحدة وبتتعامل مع Requests كتير باستخدام Multiple Threads
+
+يعني ممكن اكتر من Request يوصلوا لنفس الـ Servlet في نفس الوقت
+
+لو كل Thread حاول يعدل في Instance Variable مشتركة ممكن تحصل Concurrency Problems
+
+عشان كده لازم ناخد بالنا من Shared Data داخل الـ Servlet
+
+65:
+
+المشكلة هنا اسمها Race Condition وبتحصل لما اكتر من Thread يحاولوا يوصلوا لنفس Instance Variable ويعدلوها في نفس الوقت
+
+ممكن Request اول يغير Username وبعدها Request تاني يغير نفس المتغير وبالتالي البيانات تتداخل
+
+الحل اننا نستخدم Local Variable داخل Method الخاصة بالـ Request لان كل Request بيكون ليه Local Variables مستقلة
+protected void doGet(HttpServletRequest request,
+                     HttpServletResponse response) {
+    String username = request.getParameter("username");
+}
+
+
+66: C
+
+67:
+
+GET بنستخدمها غالبا عشان نجيب Data من السيرفر والـ Form Values بتتبعت في URL على شكل Query Parameters
+
+اما POST فبتبعت الـ Form Values داخل Request Body وبتستخدم غالبا في ارسال البيانات او تنفيذ عمليات بتغير بيانات السيرفر
+
+لازم ناخد بالنا ان POST مش معناها ان البيانات مشفرة تلقاييا ولازم نستخدم HTTPS عشان نحمي البيانات اثنا انتقالها
+
+68:
+
+هنستخدم @WebServlet عشان نحدد الـ URL Mapping بتاع الـ Servlet ونخليه /students
+
+بعد كده داخل doGet هنستخدم getParameter عشان نقرا قيمة id اللي جاية من الـ Request
+@WebServlet("/students")
+public class StudentServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String id = request.getParameter("id");
+
+        response.getWriter().println(id);
+    }
+}
+
+
+69: B
+
+70:
+
+RequestDispatcher.forward بتعمل Forward لنفس الـ Request داخليا على السيرفر
+
+يعني الـ Browser مش بيعمل New Request والـ URL بيفضل زي ما هو
+
+كمان الـ Request Attributes بتفضل موجودة ومتاحة للصفحة اللي استقبلت الـ Forward
+
+اما response.sendRedirect فبتبعت Response للـ Browser تطلب منه يعمل New Request
+
+بالتالي الـ URL بيتغير والـ Original Request Attributes مش بتكون متاحة في الـ Request الجديد
+
+71:
+
+المشكلة ان الـ Response Character Encoding مش متظبط بشكل صحيح
+
+عشان المتصفح يعرض اللغة العربية من غير Characters غريبة لازم نحدد UTF-8 قبل ما نستخدم getWriter
+response.setContentType("text/html; charset=UTF-8");
+response.setCharacterEncoding("UTF-8");
+
+
+72: D
+
+73:
+
+ServletConfig بتحتوي على Configuration Information خاصة بـ Servlet معينة
+
+اما ServletContext فبتحتوي على Information مشتركة بين كل اجزا الـ Web Application
+
+init-param بنستخدمها عشان نحدد Parameters خاصة بـ Servlet معينة
+
+اما context-param فبنستخدمها عشان نحدد Parameters متاحة على مستوى التطبيق كله
+
+74:
+
+هنخزن قايمة الطلاب داخل Request Attribute باستخدام setAttribute وبعد كده نعمل Forward للـ JSP المطلوبة
+List<Student> students = studentService.findAll();
+
+request.setAttribute("students", students);
+
+RequestDispatcher dispatcher =
+    request.getRequestDispatcher(
+        "/WEB-INF/views/students.jsp"
+    );
+
+dispatcher.forward(request, response);
+
+
+75: A
+
+76:
+
+ده بيخالف MVC Architecture لان الـ JSP المفروض تكون مسوولة عن عرض البيانات بس مش التعامل المباشر مع Database
+
+عمليات الـ Database مكانها في DAO Layer
+
+الـ Business Logic مكانه في Service Layer
+
+اما Controller Servlet فهي المسوولة عن استقبال الـ Request والتعامل مع الـ Service والـ DAO وبعد كده تبعت البيانات للـ JSP عن طريق Request Attributes
+
+77:
+
+MVC Architecture بتقسم التطبيق لثلاث اجزا عشان نفصل المسووليات عن بعضها
+
+Model مسوول عن Data و Business Logic
+
+View مسوول عن عرض البيانات للمستخدم
+
+Controller مسوول عن استقبال Requests وتنظيم عملية التنفيذ
+
+العملية بتبدا لما الـ Browser يبعت Request للـ Controller
+
+الـ Controller بينادي Service Layer والـ Service بدورها بتتعامل مع DAO عشان تجيب البيانات من Database
+
+بعد كده النتيجة بترجع للـ Controller اللي بيخزنها في Request Attributes
+
+وفي النهاية بيعمل Forward للـ JSP عشان تعرض البيانات للمستخدم
+
+78:
+
+اول حاجة الـ Servlet بتستقبل Username و Password من المستخدم
+
+بعد كده بتبعت البيانات للـ Service Layer عشان تتاكد من صحة بيانات تسجيل الدخول بمقارنتها بالـ Stored Password Hash
+
+لو البيانات صحيحة بنعمل Session ونخزن فيها بيانات المستخدم اللي عمل Authentication
+HttpSession session = request.getSession();
+session.setAttribute("authenticatedUser", user);
+
+
+اما لو المستخدم عمل Logout بنستخدم invalidate عشان ننهي الـ Session
+session.invalidate();
+
+
+بعد كده بنعمل Redirect لصفحة Login
+
+79:
+
+فتح Database Connection جديدة مع كل Request بيستهلك وقت وموارد من السيرفر وده ممكن يقلل Performance التطبيق
+
+الحل اننا نستخدم Tomcat DataSource مع Connection Pool
+
+الـ Connection Pool بتحتفظ بمجموعة Connections جاهزة لاعادة الاستخدام بدل ما ننشي Connection جديدة كل مرة
+
+اما JNDI فبنستخدمها عشان نعمل Lookup للـ DataSource اللي اتعملت في Tomcat Configuration
+DataSource ds = (DataSource) new InitialContext()
+    .lookup("java:comp/env/jdbc/StudentDB");
+
+Connection con = ds.getConnection();
+
+
+لما نخلص استخدام الـ Connection ونقفلها بترجع للـ Pool عشان Request تاني يقدر يستخدمها
+
+80:
+
+عندنا مشكلتين Security في الكود
+
+First Problem — Plain Text Passwords
+
+احنا بنخزن Passwords كنص عادي Plain Text وده خطر لان اي حد يوصل للـ Database ممكن يشوف كلمات المرور
+
+الحل اننا نستخدم Password Hashing مع Unique Salt لكل Password عشان نخزن Hash امن بدل كلمة المرور الاصلية
+
+Second Problem — SQL Injection
+
+المشكلة التانية اننا بنبني SQL Query عن طريق Concatenation لمدخلات المستخدم وده ممكن يسمح للمستخدم انه يغير طريقة تنفيذ الـ Query ويعمل SQL Injection
+
+الحل اننا نستخدم PreparedStatement ونحط Parameters مكان بيانات المستخدم وده بيفصل SQL Command عن User Input
+String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
+
+PreparedStatement ps = con.prepareStatement(sql);
+
+ps.setString(1, username);
+ps.setString(2, hashedPassword);
+
+ps.executeUpdate();
+
+
+الـ hashedPassword هنا لازم تكون متحسبه مسبقا باستخدام Password Hashing Algorithm مناسب مع Salt فريد لكل Password
